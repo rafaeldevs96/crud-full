@@ -1,0 +1,473 @@
+:root{
+  --bg-1: #0f1220;         /* fondo oscuro */
+  --bg-2: #141a2e;         /* fondo oscuro 2 */
+  --grid: rgba(255,255,255,0.04);
+  --text: #E6EAF2;
+  --muted: #A8B0C0;
+  --accent: #00E676;       /* verde deportivo */
+  --accent-2: #00B0FF;     /* azul eléctrico */
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body{
+  margin: 0;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(0,230,118,0.12), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(0,176,255,0.12), transparent 60%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  /* sutil grid deportivo */
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* capa de cuadrícula ligera */
+body::before{
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(transparent 31px, var(--grid) 32px),
+    linear-gradient(90deg, transparent 31px, var(--grid) 32px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* contenedor base */
+.container{
+ /*  max-width: 1100px; */
+  padding: 24px;
+  margin: 0 auto;
+}
+
+/* HEADER deportivo */
+.app-header{
+  margin-top: 16px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+/* franja diagonal “pro” */
+.app-header::after{
+  content:"";
+  position:absolute;
+  top:-40px; right:-80px;
+  width: 280px; height: 220px;
+  transform: rotate(-18deg);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  filter: blur(8px) saturate(120%);
+  opacity: 0.35;
+}
+
+/* etiqueta pequeña arriba */
+.eyebrow{
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* Título con look deportivo */
+.title{
+  margin: 0;
+  font-family: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 64px; line-height: 0.95;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  background: linear-gradient(90deg, #fff, #dce3ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* subrayado-acento */
+/* .title .accent{
+  position: relative;
+} */
+.title .accent::after{
+  content:"";
+  position:absolute; left: 0; right: 0; bottom: -6px; height: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(0,230,118,0.55);
+}
+
+/* subtítulo */
+.subtitle{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+/* utilidades de layout */
+.stack-lg { display: grid; gap: 24px; }
+.section { display: grid; gap: 12px; }
+.section__title { margin: 0; font-size: 20px; color: var(--text); }
+.section__subtitle { margin: 0; font-size: 16px; color: var(--muted); }
+
+/* title de macros */
+
+.macros-title{
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+}
+
+
+/* formulario */
+.form-grid {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas para los campos restantes */
+  gap: 8px;
+}
+
+.form-grid .input {
+  width: 100%;
+  padding: 8px 10px; /* Reducción de padding */
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: #9aa4b7;
+}
+
+.input:focus {
+  border-color: rgba(0, 230, 118, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15);
+}
+
+.form-grid button {
+  grid-column: 1 / -1; /* El botón ocupa toda la fila */
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--bg-1);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-grid button:hover {
+  background-color: var(--accent-2);
+}
+
+.form-grid button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Aseguramos que el campo nombre ocupe su propia fila */
+.form-grid .input[name="nombre"] {
+  grid-column: 1 / -1; /* Esto hace que "nombre" ocupe la fila completa */
+}
+
+
+/* botones */
+.btn{
+  appearance: none; border: 0; cursor: pointer;
+  padding: 10px 14px; border-radius: 10px;
+  font-weight: 600; color: var(--text);
+}
+.btn-primary{
+  background: #0b0f1d;
+  border: 1px solid rgba(255,255,255,.2);
+  transition: transform .06s ease, box-shadow .2s ease, border-color .2s;
+}
+.btn-primary:hover{ transform: translateY(-1px); border-color: rgba(0,230,118,.6); box-shadow: 0 0 0 3px rgba(0,230,118,.15); }
+.btn-primary:disabled{ opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* status (feedback) */
+.status{
+  padding: 10px 12px; border-radius: 12px; font-weight: 600;
+  border: 1px solid transparent;
+}
+.status--ok{ background: rgba(0,230,118,.12); border-color: rgba(0,230,118,.5); }
+.status--err{ background: rgba(255,80,80,.12); border-color: rgba(255,80,80,.5); }
+
+/* card de “última creada” */
+.card{
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.card__title{ font-weight: 700; }
+.card__meta{ color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* responsive */
+@media (max-width: 880px){
+  .form-grid{
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid .btn{ grid-column: 1 / -1; }
+}
+
+
+/* estados vacíos */
+.empty { color: var(--muted); padding: 10px 0; }
+
+
+
+/* tablas */
+
+.table-container {
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.table__title {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.table__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1.5fr; /* + columna acciones */
+  gap: 12px;
+  align-items: center;
+}
+
+.table__head {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  font-weight: 700;
+  border-radius: 6px 6px 0 0;
+}
+
+.table__body {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 0 6px 6px;
+}
+
+.table__row {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table__td,
+.table__th {
+  text-align: left;
+}
+
+.table__th:nth-child(n+2):not(.acciones),
+.table__td:nth-child(n+2):not(.acciones) {
+  text-align: right; /* números a la derecha */
+}
+
+/* Botones */
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-left: 6px;
+  transition: background 0.2s ease;
+}
+
+.btn.editar {
+  background: #007bff;
+  color: white;
+}
+
+.btn.editar:hover {
+  background: #0056b3;
+}
+
+.btn.eliminar {
+  background: #dc3545;
+  color: white;
+}
+
+.btn.eliminar:hover {
+  background: #a71d2a;
+}
+
+/* Alinear acciones */
+.table__td.acciones {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+
+.title-pastel{
+  text-align: center;
+}
+
+.stats-chart {
+  max-width: 400px; /* Ancho máximo del gráfico */
+  width: 100%;      /* Ajuste al tamaño de su contenedor */
+  height: 400px;    /* Altura ajustada */
+  margin: 0 auto;   /* Centramos el gráfico */
+  padding: 1rem;
+ 
+}
+
+.chart-totals {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.chart-total {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.chart-total span {
+  margin: 0 5px;
+}
+
+
+/* leyenda  */
+
+chartjs-legend {
+  display: flex;
+  flex-direction: row;  /* Aseguramos que los items estén en una fila */
+  justify-content: center;  /* Centrar los items */
+  flex-wrap: wrap;  /* Si hay muchos items, se irán ajustando */
+  gap: 20px;  /* Espaciado entre los elementos */
+  margin-bottom: 20px;  /* Separación debajo del gráfico */
+}
+
+.chartjs-legend li {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.chartjs-legend li span {
+  margin-left: 8px; /* Espaciado entre el color y el texto */
+}
+
+
+
+
+/* medias tablas */
+
+/* Responsive adjustments */
+@media (max-width: 880px) {
+  /* Hacemos la tabla más manejable en pantallas pequeñas */
+  .table__grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;  /* 5 columnas por fila */
+  }
+
+  .table__th, .table__td {
+    text-align: center; /* Centrar los textos en los elementos */
+    font-size: 14px; /* Reducir el tamaño de fuente */
+    padding: 8px; /* Aumentar el espacio para que no se vea tan apretado */
+  }
+
+  .table__title {
+    font-size: 1rem; /* Reducir el tamaño del título */
+    text-align: center;
+  }
+
+  .table__row {
+    padding: 10px 8px; /* Ajustar el espacio dentro de las filas */
+  }
+
+  /* Botones de acción */
+  .btn {
+    font-size: 0.8rem; /* Reducir el tamaño de los botones */
+    padding: 6px 10px;
+  }
+
+  .table__td.acciones {
+    display: flex;
+    flex-direction: column; /* Hacer que los botones se apilen en vez de estar en fila */
+    align-items: center; /* Centrar los botones */
+  }
+
+  .btn.eliminar, .btn.editar {
+    margin-bottom: 5px; /* Separar los botones */
+  }
+
+  /* Se ajusta la alineación de los totales abajo */
+  .chart-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas en dispositivos más pequeños */
+    gap: 20px;
+    justify-items: center;
+    margin-top: 20px;
+  }
+
+  .chart-total {
+    font-size: 16px;
+  }
+}
+
+/* Ajuste para pantallas pequeñas (max-width: 880px) */
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 880px) {
+  /* Ocultar el texto de "Acciones" en pantallas pequeñas */
+  .table__th:nth-child(6),
+  .table__td.acciones {
+    display: none; /* Esto oculta la columna de "Acciones" */
+  }
+
+  /* Ajustar las filas para pantallas pequeñas */
+  .table__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* 5 columnas sin la columna de "Acciones" */
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* Asegurar que los botones estén apilados verticalmente */
+  .table__td.acciones {
+    display: flex;
+    flex-direction: column; /* Apilar los botones */
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Espaciado entre los botones */
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    width: 100%; /* Los botones ocuparán todo el ancho disponible */
+  }
+
+  /* Ajustar la tabla para dispositivos móviles */
+  .table__grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* Se mantienen 5 columnas en lugar de 6 */
+  }
+
+  .table__title {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  /* Ajustar la disposición de los totales de los macronutrientes */
+  .chart-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* Dividir en dos columnas en pantallas pequeñas */
+    gap: 20px;
+    justify-items: center;
+    margin-top: 20px;
+  }
+
+  .chart-total {
+    font-size: 16px;
+  }
+}
